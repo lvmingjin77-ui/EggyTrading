@@ -1,0 +1,355 @@
+{
+  "tag": "dalton_micro",
+  "suite": "micro",
+  "dataset_id": "tushare_2025_a_share_20260425_160455",
+  "started_at": "2026-04-26T03:15:48",
+  "completed_at": "2026-04-26T03:22:19",
+  "cases": [
+    {
+      "experiment_id": "exp_5dd4a21191e8",
+      "name": "a_share_multi_agent::dalton_micro::micro_single_rebalance_apr_2025",
+      "period": {
+        "start": "2025-04-01",
+        "end": "2025-04-09"
+      },
+      "metrics": {
+        "total_return": 0.0186,
+        "annual_return": 1.1674,
+        "max_drawdown": -0.001,
+        "sharpe_ratio": 8.9796,
+        "win_rate": 0.0,
+        "benchmark_return": -0.0517,
+        "excess_return": 0.0703,
+        "trade_count": 4
+      },
+      "baseline_metrics": {
+        "total_return": 0.0442,
+        "annual_return": 5.1568,
+        "max_drawdown": -0.0075,
+        "sharpe_ratio": 8.0866,
+        "win_rate": 0.0,
+        "benchmark_return": -0.0517,
+        "excess_return": 0.0959,
+        "trade_count": 4
+      },
+      "overlay_benchmark": {
+        "baseline_metrics": {
+          "total_return": 0.0442,
+          "annual_return": 5.1568,
+          "max_drawdown": -0.0075,
+          "sharpe_ratio": 8.0866,
+          "win_rate": 0.0,
+          "benchmark_return": -0.0517,
+          "excess_return": 0.0959,
+          "trade_count": 4
+        },
+        "total_return_delta": -0.0256,
+        "annual_return_delta": -3.9894,
+        "max_drawdown_delta": 0.0065,
+        "sharpe_ratio_delta": 0.893,
+        "excess_return_delta": -0.0256,
+        "trade_count_delta": 0,
+        "summary": "agent overlay 对收益和风险的影响有限，当前更像温和重排而非显著增强。"
+      },
+      "risk_report": {
+        "avg_position_count": 2.0,
+        "peak_position_weight": 0.1036,
+        "turnover_ratio": 0.3898,
+        "liquidity_filtered_signals": 322,
+        "listing_filtered_signals": 0,
+        "limit_blocked_buys": 0,
+        "limit_blocked_sells": 0,
+        "one_price_blocked_buys": 0,
+        "one_price_blocked_sells": 0,
+        "weight_capped_orders": 0,
+        "drawdown_windows": [
+          {
+            "start_date": "2025-04-03",
+            "trough_date": "2025-04-07",
+            "end_date": "2025-04-08",
+            "drawdown": -0.001
+          }
+        ]
+      },
+      "robustness_report": {
+        "in_sample_return": -0.001,
+        "out_of_sample_return": 0.0196,
+        "full_period_benchmark_return": -0.0517,
+        "positive_months": 1,
+        "negative_months": 0,
+        "yearly_returns": [
+          {
+            "year": 2025,
+            "return_rate": 0.0186,
+            "benchmark_return": -0.0517,
+            "excess_return": 0.0703
+          }
+        ],
+        "monthly_returns": [
+          {
+            "month": "2025-04",
+            "return_rate": 0.0186
+          }
+        ]
+      },
+      "decision_count": 1,
+      "fallback_count": 0,
+      "trade_count": 4,
+      "notes": [
+        "当前回测使用数据集：tushare_2025_a_share_20260425_160455",
+        "第八阶段已启用更完整的数据层：financial indicators、suspension、dividend、forecast、disclosure event 都会参与研究链。",
+        "A 股约束仍然生效：上市天数、流动性、涨跌停、一字板与仓位上限都会影响成交。",
+        "已接入 hetero_trade_mas 本地研究缓存：fred macro、个股 news、SEC 事件和 insider flow。",
+        "第七阶段已附加规则基线对照，可直接评估 agent overlay 是否提升收益或降低风险。",
+        "第八阶段已补充停复牌、分红、业绩预告和披露计划等结构化数据，可继续向公告全文和政策事件扩展。",
+        "已清空 agent memory（a_share）：belief=0, episode=0。",
+        "多智能体反思：本轮未形成可升格 belief 的模式。"
+      ],
+      "agent_decisions": [
+        {
+          "date": "2025-04-07",
+          "selected_symbols": [
+            "603199.SH",
+            "002714.SZ",
+            "000423.SZ",
+            "601088.SH"
+          ],
+          "target_weights": {
+            "603199.SH": 0.1187,
+            "002714.SZ": 0.1187,
+            "000423.SZ": 0.1187,
+            "601088.SH": 0.1187
+          },
+          "cash_weight": 0.5252,
+          "confidence": 0.7,
+          "used_fallback": false,
+          "fallback_reason": null,
+          "summary": "在防御性市场环境下，精选高质量、估值支持的股票，避免拥挤交易。；Top 约束移除 risk-veto 标的：600674.SH,300761.SZ",
+          "market_view": "市场整体下行，波动性较高，防御性策略为主",
+          "regime_label": "defensive",
+          "constructor_notes": [
+            "多头敞口 0.80 超过上限 0.47，等比例缩放。",
+            "[#3 Trend Trader] regime=defensive, cash_bias=0.50, alpha30=+0.00%, 7d=+0.00%, regime_acc=0.50, stances=pass",
+            "[#1 Quality Value Trader] regime=defensive, cash_bias=0.28, alpha30=+0.00%, 7d=+0.00%, regime_acc=0.50, stances=open,pass,watch",
+            "[#2 Catalyst Trader] regime=defensive, cash_bias=0.35, alpha30=+0.00%, 7d=+0.00%, regime_acc=0.50, stances=pass",
+            "[#4 Rebound Repair Trader] regime=defensive, cash_bias=0.50, alpha30=+0.00%, 7d=+0.00%, regime_acc=0.50, stances=pass",
+            "[TOP] 在防御性市场环境下，精选高质量、估值支持的股票，避免拥挤交易，采纳 quality 的观点，尽管催化剂较弱，但高质量和估值支持是关键。"
+          ],
+          "top": {
+            "credibility_ranking": [
+              "quality",
+              "catalyst",
+              "trend",
+              "rebound"
+            ],
+            "consensus_symbols": [],
+            "divergence_symbols": [
+              "000423.SZ",
+              "002714.SZ",
+              "300761.SZ",
+              "600674.SH",
+              "601088.SH",
+              "603199.SH"
+            ],
+            "key_reasoning": "在防御性市场环境下，精选高质量、估值支持的股票，避免拥挤交易，采纳 quality 的观点，尽管催化剂较弱，但高质量和估值支持是关键。",
+            "phase": "replan",
+            "replan_trigger": "cold_start"
+          },
+          "bottom_agents": [
+            {
+              "agent_id": "quality",
+              "label": "Quality Value Trader",
+              "cash_bias": 0.28,
+              "confidence": 0.7,
+              "position_count": 6,
+              "in_market_ratio": 0.0,
+              "virtual_alpha_30d": 0.0,
+              "virtual_return_30d": 0.0,
+              "stance_distribution": {
+                "open": 6,
+                "watch": 5,
+                "pass": 1
+              },
+              "top_picks": [
+                {
+                  "symbol": "603199.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.75,
+                  "target_weight": 0.2,
+                  "horizon_days": 30,
+                  "rationale": "高质量、估值支持且有催化剂，尽管拥挤风险较高，但仍值得开仓。"
+                },
+                {
+                  "symbol": "300761.SZ",
+                  "final_stance": "open",
+                  "final_confidence": 0.75,
+                  "target_weight": 0.2,
+                  "horizon_days": 30,
+                  "rationale": "高质量、估值支持且趋势向上，适合开仓。"
+                },
+                {
+                  "symbol": "600674.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.7,
+                  "target_weight": 0.2,
+                  "horizon_days": 30,
+                  "rationale": "高质量且估值支持，尽管拥挤风险较高，但仍值得开仓。"
+                },
+                {
+                  "symbol": "002714.SZ",
+                  "final_stance": "open",
+                  "final_confidence": 0.7,
+                  "target_weight": 0.2,
+                  "horizon_days": 30,
+                  "rationale": "高质量、估值支持且有催化剂，趋势向上回调，适合开仓。"
+                }
+              ]
+            },
+            {
+              "agent_id": "catalyst",
+              "label": "Catalyst Trader",
+              "cash_bias": 0.35,
+              "confidence": 0.7,
+              "position_count": 0,
+              "in_market_ratio": 0.0,
+              "virtual_alpha_30d": 0.0,
+              "virtual_return_30d": 0.0,
+              "stance_distribution": {
+                "pass": 12
+              },
+              "top_picks": [
+                {
+                  "symbol": "603199.SH",
+                  "final_stance": "pass",
+                  "final_confidence": 0.6,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "分红事件不足以单独触发开仓"
+                },
+                {
+                  "symbol": "002714.SZ",
+                  "final_stance": "pass",
+                  "final_confidence": 0.6,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "分红事件不足以单独触发开仓"
+                },
+                {
+                  "symbol": "000423.SZ",
+                  "final_stance": "pass",
+                  "final_confidence": 0.6,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "分红事件不足以单独触发开仓"
+                },
+                {
+                  "symbol": "601088.SH",
+                  "final_stance": "pass",
+                  "final_confidence": 0.6,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "分红事件不足以单独触发开仓"
+                }
+              ]
+            },
+            {
+              "agent_id": "trend",
+              "label": "Trend Trader",
+              "cash_bias": 0.5,
+              "confidence": 0.1,
+              "position_count": 0,
+              "in_market_ratio": 0.0,
+              "virtual_alpha_30d": 0.0,
+              "virtual_return_30d": 0.0,
+              "stance_distribution": {
+                "pass": 12
+              },
+              "top_picks": [
+                {
+                  "symbol": "600674.SH",
+                  "final_stance": "pass",
+                  "final_confidence": 0.3,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "fallback pass"
+                },
+                {
+                  "symbol": "603199.SH",
+                  "final_stance": "pass",
+                  "final_confidence": 0.3,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "fallback pass"
+                },
+                {
+                  "symbol": "601518.SH",
+                  "final_stance": "pass",
+                  "final_confidence": 0.3,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "fallback pass"
+                },
+                {
+                  "symbol": "002714.SZ",
+                  "final_stance": "pass",
+                  "final_confidence": 0.3,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "fallback pass"
+                }
+              ]
+            },
+            {
+              "agent_id": "rebound",
+              "label": "Rebound Repair Trader",
+              "cash_bias": 0.5,
+              "confidence": 0.1,
+              "position_count": 0,
+              "in_market_ratio": 0.0,
+              "virtual_alpha_30d": 0.0,
+              "virtual_return_30d": 0.0,
+              "stance_distribution": {
+                "pass": 12
+              },
+              "top_picks": [
+                {
+                  "symbol": "600674.SH",
+                  "final_stance": "pass",
+                  "final_confidence": 0.3,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "fallback pass"
+                },
+                {
+                  "symbol": "603199.SH",
+                  "final_stance": "pass",
+                  "final_confidence": 0.3,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "fallback pass"
+                },
+                {
+                  "symbol": "601518.SH",
+                  "final_stance": "pass",
+                  "final_confidence": 0.3,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "fallback pass"
+                },
+                {
+                  "symbol": "002714.SZ",
+                  "final_stance": "pass",
+                  "final_confidence": 0.3,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "fallback pass"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "case": "micro_single_rebalance_apr_2025"
+    }
+  ]
+}

@@ -1,0 +1,1111 @@
+{
+  "tag": "baseline_overlay_retest",
+  "suite": "smoke",
+  "dataset_id": "tushare_2025_a_share_20260425_160455",
+  "started_at": "2026-04-26T17:19:28",
+  "completed_at": "2026-04-26T17:32:58",
+  "cases": [
+    {
+      "experiment_id": "exp_31bc79b2df44",
+      "name": "a_share_multi_agent::baseline_overlay_retest::smoke_apr_2025",
+      "period": {
+        "start": "2025-04-01",
+        "end": "2025-04-30"
+      },
+      "metrics": {
+        "total_return": -0.0106,
+        "annual_return": -0.1196,
+        "max_drawdown": -0.0397,
+        "sharpe_ratio": -0.7808,
+        "win_rate": 0.375,
+        "benchmark_return": -0.0301,
+        "excess_return": 0.0196,
+        "trade_count": 18
+      },
+      "baseline_metrics": {
+        "total_return": 0.0296,
+        "annual_return": 0.4185,
+        "max_drawdown": -0.0498,
+        "sharpe_ratio": 1.4184,
+        "win_rate": 0.8,
+        "benchmark_return": -0.0301,
+        "excess_return": 0.0597,
+        "trade_count": 24
+      },
+      "overlay_benchmark": {
+        "baseline_metrics": {
+          "total_return": 0.0296,
+          "annual_return": 0.4185,
+          "max_drawdown": -0.0498,
+          "sharpe_ratio": 1.4184,
+          "win_rate": 0.8,
+          "benchmark_return": -0.0301,
+          "excess_return": 0.0597,
+          "trade_count": 24
+        },
+        "total_return_delta": -0.0402,
+        "annual_return_delta": -0.5381,
+        "max_drawdown_delta": 0.0101,
+        "sharpe_ratio_delta": -2.1992,
+        "excess_return_delta": -0.0401,
+        "trade_count_delta": -6,
+        "summary": "agent overlay 对收益和风险的影响有限，当前更像温和重排而非显著增强。"
+      },
+      "risk_report": {
+        "avg_position_count": 3.19,
+        "peak_position_weight": 0.2383,
+        "turnover_ratio": 1.9746,
+        "liquidity_filtered_signals": 1028,
+        "listing_filtered_signals": 0,
+        "limit_blocked_buys": 0,
+        "limit_blocked_sells": 0,
+        "one_price_blocked_buys": 0,
+        "one_price_blocked_sells": 0,
+        "weight_capped_orders": 0,
+        "drawdown_windows": [
+          {
+            "start_date": "2025-04-17",
+            "trough_date": "2025-04-30",
+            "end_date": null,
+            "drawdown": -0.0397
+          },
+          {
+            "start_date": "2025-04-03",
+            "trough_date": "2025-04-07",
+            "end_date": "2025-04-08",
+            "drawdown": -0.0155
+          },
+          {
+            "start_date": "2025-04-10",
+            "trough_date": "2025-04-11",
+            "end_date": "2025-04-14",
+            "drawdown": -0.0085
+          }
+        ]
+      },
+      "robustness_report": {
+        "in_sample_return": 0.0221,
+        "out_of_sample_return": -0.032,
+        "full_period_benchmark_return": -0.0301,
+        "positive_months": 0,
+        "negative_months": 1,
+        "yearly_returns": [
+          {
+            "year": 2025,
+            "return_rate": -0.0106,
+            "benchmark_return": -0.0301,
+            "excess_return": 0.0196
+          }
+        ],
+        "monthly_returns": [
+          {
+            "month": "2025-04",
+            "return_rate": -0.0106
+          }
+        ]
+      },
+      "decision_count": 4,
+      "fallback_count": 0,
+      "trade_count": 18,
+      "notes": [
+        "当前回测使用数据集：tushare_2025_a_share_20260425_160455",
+        "第八阶段已启用更完整的数据层：financial indicators、suspension、dividend、forecast、disclosure event 都会参与研究链。",
+        "A 股约束仍然生效：上市天数、流动性、涨跌停、一字板与仓位上限都会影响成交。",
+        "已接入 hetero_trade_mas 本地研究缓存：fred macro、个股 news、SEC 事件和 insider flow。",
+        "第七阶段已附加规则基线对照，可直接评估 agent overlay 是否提升收益或降低风险。",
+        "第八阶段已补充停复牌、分红、业绩预告和披露计划等结构化数据，可继续向公告全文和政策事件扩展。",
+        "已清空 agent memory（a_share）：belief=0, episode=11。",
+        "多智能体反思已沉淀 1 条 belief。"
+      ],
+      "agent_decisions": [
+        {
+          "date": "2025-04-07",
+          "selected_symbols": [
+            "603199.SH",
+            "601518.SH",
+            "600033.SH",
+            "001286.SZ"
+          ],
+          "target_weights": {
+            "603199.SH": 0.2487,
+            "601518.SH": 0.2334,
+            "600033.SH": 0.0672,
+            "001286.SZ": 0.0595
+          },
+          "cash_weight": 0.3912,
+          "confidence": 0.7031,
+          "used_fallback": false,
+          "fallback_reason": null,
+          "summary": "在防御性市场中，优先选择高质量且估值支持的标的 | baseline_core=600674.SH,603199.SH,601518.SH,002714.SZ overlay=600033.SH,001286.SZ gross=0.61/0.61",
+          "market_view": "市场整体偏弱，谨慎操作",
+          "regime_label": "defensive",
+          "constructor_notes": [
+            "[#1 Trend Trader] regime=defensive, cash_bias=0.30, cred=-0.050, alpha30=+0.00%, 7d=+0.00%, regime_acc=0.50, stances=open,pass,watch",
+            "[#2 Quality Value Trader] regime=defensive, cash_bias=0.28, cred=-0.050, alpha30=+0.00%, 7d=+0.00%, regime_acc=0.50, stances=open,pass",
+            "[#3 Catalyst Trader] regime=defensive, cash_bias=0.35, cred=-0.050, alpha30=+0.00%, 7d=+0.00%, regime_acc=0.50, stances=pass,watch",
+            "[#4 Rebound Repair Trader] regime=defensive, cash_bias=0.32, cred=-0.050, alpha30=+0.00%, 7d=+0.00%, regime_acc=0.50, stances=pass,watch",
+            "[TOP] 在防御性市场中，优先选择高质量且估值支持的标的，避免拥挤度过高的标的，趋势动量型标的需谨慎选择"
+          ],
+          "top": {
+            "credibility_ranking": [
+              "trend",
+              "quality",
+              "catalyst",
+              "rebound"
+            ],
+            "consensus_symbols": [
+              "601518.SH",
+              "600033.SH",
+              "600018.SH",
+              "001286.SZ"
+            ],
+            "divergence_symbols": [
+              "603199.SH",
+              "600674.SH"
+            ],
+            "key_reasoning": "在防御性市场中，优先选择高质量且估值支持的标的，避免拥挤度过高的标的，趋势动量型标的需谨慎选择",
+            "phase": "replan",
+            "replan_trigger": "cold_start"
+          },
+          "bottom_agents": [
+            {
+              "agent_id": "trend",
+              "label": "Trend Trader",
+              "cash_bias": 0.3,
+              "confidence": 0.88,
+              "position_count": 3,
+              "in_market_ratio": 0.0,
+              "virtual_alpha_30d": 0.0,
+              "virtual_return_30d": 0.0,
+              "stance_distribution": {
+                "open": 3,
+                "watch": 2,
+                "pass": 3
+              },
+              "top_picks": [
+                {
+                  "symbol": "688625.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.912,
+                  "target_weight": 0.25,
+                  "horizon_days": 15,
+                  "rationale": "符合趋势条件，且动量强劲"
+                },
+                {
+                  "symbol": "601579.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.88,
+                  "target_weight": 0.25,
+                  "horizon_days": 15,
+                  "rationale": "符合趋势条件，但拥挤度较高"
+                },
+                {
+                  "symbol": "603199.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.848,
+                  "target_weight": 0.25,
+                  "horizon_days": 15,
+                  "rationale": "符合趋势条件，但拥挤度较高"
+                },
+                {
+                  "symbol": "600873.SH",
+                  "final_stance": "pass",
+                  "final_confidence": 0.42,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "missing_from_llm_output"
+                }
+              ]
+            },
+            {
+              "agent_id": "quality",
+              "label": "Quality Value Trader",
+              "cash_bias": 0.28,
+              "confidence": 0.806,
+              "position_count": 7,
+              "in_market_ratio": 0.0,
+              "virtual_alpha_30d": 0.0,
+              "virtual_return_30d": 0.0,
+              "stance_distribution": {
+                "open": 7,
+                "pass": 1
+              },
+              "top_picks": [
+                {
+                  "symbol": "601088.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.852,
+                  "target_weight": 0.3,
+                  "horizon_days": 30,
+                  "rationale": "高质量且估值支持，趋势向上"
+                },
+                {
+                  "symbol": "601518.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.82,
+                  "target_weight": 0.2,
+                  "horizon_days": 30,
+                  "rationale": "高质量且估值支持，适合防御性市场"
+                },
+                {
+                  "symbol": "600033.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.82,
+                  "target_weight": 0.2,
+                  "horizon_days": 30,
+                  "rationale": "高质量且估值支持，适合防御性市场"
+                },
+                {
+                  "symbol": "600018.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.788,
+                  "target_weight": 0.2,
+                  "horizon_days": 30,
+                  "rationale": "高质量且估值支持，适合防御性市场"
+                }
+              ]
+            },
+            {
+              "agent_id": "catalyst",
+              "label": "Catalyst Trader",
+              "cash_bias": 0.35,
+              "confidence": 0.7,
+              "position_count": 0,
+              "in_market_ratio": 0.0,
+              "virtual_alpha_30d": 0.0,
+              "virtual_return_30d": 0.0,
+              "stance_distribution": {
+                "watch": 7,
+                "pass": 1
+              },
+              "top_picks": [
+                {
+                  "symbol": "601579.SH",
+                  "final_stance": "watch",
+                  "final_confidence": 0.55,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "事件类型为分红，且拥挤度高"
+                },
+                {
+                  "symbol": "601919.SH",
+                  "final_stance": "watch",
+                  "final_confidence": 0.55,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "事件类型为分红，且趋势下行"
+                },
+                {
+                  "symbol": "002714.SZ",
+                  "final_stance": "watch",
+                  "final_confidence": 0.518,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "事件类型为分红，不符合强事件要求"
+                },
+                {
+                  "symbol": "000423.SZ",
+                  "final_stance": "watch",
+                  "final_confidence": 0.518,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "事件类型为分红，不符合强事件要求"
+                }
+              ]
+            },
+            {
+              "agent_id": "rebound",
+              "label": "Rebound Repair Trader",
+              "cash_bias": 0.32,
+              "confidence": 0.7,
+              "position_count": 0,
+              "in_market_ratio": 0.0,
+              "virtual_alpha_30d": 0.0,
+              "virtual_return_30d": 0.0,
+              "stance_distribution": {
+                "watch": 2,
+                "pass": 6
+              },
+              "top_picks": [
+                {
+                  "symbol": "601579.SH",
+                  "final_stance": "pass",
+                  "final_confidence": 0.616,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "已远高于均线，不符合修复条件"
+                },
+                {
+                  "symbol": "600368.SH",
+                  "final_stance": "pass",
+                  "final_confidence": 0.6,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "已高于均线，不符合修复条件"
+                },
+                {
+                  "symbol": "600020.SH",
+                  "final_stance": "watch",
+                  "final_confidence": 0.578,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "短期动量仍为负，需等待修复信号"
+                },
+                {
+                  "symbol": "601518.SH",
+                  "final_stance": "watch",
+                  "final_confidence": 0.562,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "基本面极强，但需等待短期动量转正"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2025-04-14",
+          "selected_symbols": [
+            "603199.SH",
+            "601518.SH",
+            "601225.SH",
+            "000791.SZ"
+          ],
+          "target_weights": {
+            "603199.SH": 0.3,
+            "601518.SH": 0.1542,
+            "601225.SH": 0.0662,
+            "000791.SZ": 0.3
+          },
+          "cash_weight": 0.1796,
+          "confidence": 0.8,
+          "used_fallback": false,
+          "fallback_reason": null,
+          "summary": "[execute #1|5d] 延续战略 sp_3cfea08e：bull_tilt=2 bear_tilt=0 | baseline_core=603199.SH,000975.SZ,000791.SZ,600377.SH overlay=601518.SH,601225.SH,600033.SH gross=0.83/0.83",
+          "market_view": "市场整体偏弱，谨慎操作",
+          "regime_label": "defensive",
+          "constructor_notes": [
+            "[#1 Trend Trader] regime=defensive, cash_bias=0.30, cred=+0.176, alpha30=+3.08%, 7d=+7.92%, regime_acc=0.50, stances=exit,hold,open,pass,reduce",
+            "[#2 Quality Value Trader] regime=defensive, cash_bias=0.28, cred=+0.089, alpha30=+0.86%, 7d=+5.57%, regime_acc=0.50, stances=hold,open,pass",
+            "[#3 Catalyst Trader] regime=defensive, cash_bias=0.35, cred=-0.204, alpha30=-4.65%, 7d=+0.00%, regime_acc=0.50, stances=hold,open,pass,watch",
+            "[#4 Rebound Repair Trader] regime=defensive, cash_bias=0.32, cred=-0.204, alpha30=-4.65%, 7d=+0.00%, regime_acc=0.50, stances=exit,hold,open,pass,reduce",
+            "[TOP] Execute：沿用 sp_3cfea08e（已过 5/20 交易日），bull_tilt=2，bear_tilt=0。"
+          ],
+          "top": {
+            "credibility_ranking": [
+              "trend",
+              "quality",
+              "catalyst",
+              "rebound"
+            ],
+            "consensus_symbols": [],
+            "divergence_symbols": [],
+            "key_reasoning": "Execute：沿用 sp_3cfea08e（已过 5/20 交易日），bull_tilt=2，bear_tilt=0。",
+            "phase": "execute",
+            "replan_trigger": "none"
+          },
+          "bottom_agents": [
+            {
+              "agent_id": "trend",
+              "label": "Trend Trader",
+              "cash_bias": 0.3,
+              "confidence": 0.782,
+              "position_count": 6,
+              "in_market_ratio": 1.0,
+              "virtual_alpha_30d": 0.0308,
+              "virtual_return_30d": 0.0792,
+              "stance_distribution": {
+                "hold": 2,
+                "reduce": 1,
+                "exit": 1,
+                "open": 3,
+                "pass": 4
+              },
+              "top_picks": [
+                {
+                  "symbol": "600368.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.915,
+                  "target_weight": 0.25,
+                  "horizon_days": 15,
+                  "rationale": "趋势强劲，符合硬触发条件"
+                },
+                {
+                  "symbol": "000975.SZ",
+                  "final_stance": "open",
+                  "final_confidence": 0.883,
+                  "target_weight": 0.25,
+                  "horizon_days": 15,
+                  "rationale": "趋势强劲，符合硬触发条件"
+                },
+                {
+                  "symbol": "603199.SH",
+                  "final_stance": "hold",
+                  "final_confidence": 0.883,
+                  "target_weight": 0.2338,
+                  "horizon_days": 15,
+                  "rationale": "趋势强劲，符合持有条件"
+                },
+                {
+                  "symbol": "601518.SH",
+                  "final_stance": "hold",
+                  "final_confidence": 0.819,
+                  "target_weight": 0.2203,
+                  "horizon_days": 15,
+                  "rationale": "趋势尚可，但需警惕"
+                }
+              ]
+            },
+            {
+              "agent_id": "quality",
+              "label": "Quality Value Trader",
+              "cash_bias": 0.28,
+              "confidence": 0.877,
+              "position_count": 7,
+              "in_market_ratio": 1.0,
+              "virtual_alpha_30d": 0.0086,
+              "virtual_return_30d": 0.0557,
+              "stance_distribution": {
+                "hold": 4,
+                "open": 3,
+                "pass": 2
+              },
+              "top_picks": [
+                {
+                  "symbol": "603199.SH",
+                  "final_stance": "hold",
+                  "final_confidence": 0.88,
+                  "target_weight": 0.2338,
+                  "horizon_days": 30,
+                  "rationale": "高质量且估值支持，趋势向上"
+                },
+                {
+                  "symbol": "601518.SH",
+                  "final_stance": "hold",
+                  "final_confidence": 0.88,
+                  "target_weight": 0.2203,
+                  "horizon_days": 30,
+                  "rationale": "高质量且估值支持，趋势向上"
+                },
+                {
+                  "symbol": "601225.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.964,
+                  "target_weight": 0.2,
+                  "horizon_days": 30,
+                  "rationale": "game confirmed by rebound: 高质量且估值支持，趋势不明但潜力大"
+                },
+                {
+                  "symbol": "000791.SZ",
+                  "final_stance": "open",
+                  "final_confidence": 0.92,
+                  "target_weight": 0.2,
+                  "horizon_days": 30,
+                  "rationale": "高质量且估值支持，趋势向上"
+                }
+              ]
+            },
+            {
+              "agent_id": "catalyst",
+              "label": "Catalyst Trader",
+              "cash_bias": 0.35,
+              "confidence": 0.553,
+              "position_count": 2,
+              "in_market_ratio": 0.0,
+              "virtual_alpha_30d": -0.0465,
+              "virtual_return_30d": 0.0,
+              "stance_distribution": {
+                "hold": 4,
+                "open": 1,
+                "watch": 1,
+                "pass": 6
+              },
+              "top_picks": [
+                {
+                  "symbol": "601518.SH",
+                  "final_stance": "hold",
+                  "final_confidence": 0.6,
+                  "target_weight": 0.2203,
+                  "horizon_days": 10,
+                  "rationale": "持有，因事件评分高但事件类型较弱"
+                },
+                {
+                  "symbol": "000729.SZ",
+                  "final_stance": "open",
+                  "final_confidence": 0.907,
+                  "target_weight": 0.2,
+                  "horizon_days": 10,
+                  "rationale": "开仓，因强事件类型且事件评分高"
+                },
+                {
+                  "symbol": "600368.SH",
+                  "final_stance": "watch",
+                  "final_confidence": 0.516,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "观察，因拥挤风险和事件类型较弱"
+                },
+                {
+                  "symbol": "000975.SZ",
+                  "final_stance": "pass",
+                  "final_confidence": 0.516,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "忽略，因无事件催化且拥挤风险高"
+                }
+              ]
+            },
+            {
+              "agent_id": "rebound",
+              "label": "Rebound Repair Trader",
+              "cash_bias": 0.32,
+              "confidence": 0.796,
+              "position_count": 7,
+              "in_market_ratio": 0.0,
+              "virtual_alpha_30d": -0.0465,
+              "virtual_return_30d": 0.0,
+              "stance_distribution": {
+                "hold": 2,
+                "reduce": 1,
+                "exit": 1,
+                "open": 4,
+                "pass": 4
+              },
+              "top_picks": [
+                {
+                  "symbol": "603199.SH",
+                  "final_stance": "hold",
+                  "final_confidence": 0.848,
+                  "target_weight": 0.2338,
+                  "horizon_days": 8,
+                  "rationale": "短期修复迹象明显，但需警惕回调风险"
+                },
+                {
+                  "symbol": "601518.SH",
+                  "final_stance": "hold",
+                  "final_confidence": 0.843,
+                  "target_weight": 0.2203,
+                  "horizon_days": 8,
+                  "rationale": "短期修复迹象明显，但需警惕质量风险"
+                },
+                {
+                  "symbol": "600865.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.912,
+                  "target_weight": 0.2,
+                  "horizon_days": 8,
+                  "rationale": "短期修复迹象明显，且质量与估值支持"
+                },
+                {
+                  "symbol": "603237.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.912,
+                  "target_weight": 0.2,
+                  "horizon_days": 8,
+                  "rationale": "短期修复迹象明显，且质量与估值支持"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2025-04-21",
+          "selected_symbols": [
+            "000791.SZ",
+            "603199.SH",
+            "601225.SH"
+          ],
+          "target_weights": {
+            "000791.SZ": 0.3,
+            "603199.SH": 0.1305,
+            "601225.SH": 0.225
+          },
+          "cash_weight": 0.3445,
+          "confidence": 0.8,
+          "used_fallback": false,
+          "fallback_reason": null,
+          "summary": "[execute #2|10d] 延续战略 sp_3cfea08e：bull_tilt=1 bear_tilt=0 | baseline_core=603199.SH,000791.SZ,300641.SZ,000526.SZ overlay=601225.SH,601128.SH,601918.SH gross=0.82/0.87",
+          "market_view": "市场整体偏弱，谨慎操作",
+          "regime_label": "defensive",
+          "constructor_notes": [
+            "[#3 Trend Trader] regime=selective, cash_bias=0.18, cred=+0.063, alpha30=+0.91%, 7d=-1.61%, regime_acc=0.50, stances=hold,open,pass,reduce,watch",
+            "[#2 Quality Value Trader] regime=selective, cash_bias=0.28, cred=+0.070, alpha30=+0.74%, 7d=-0.21%, regime_acc=0.50, stances=hold,open,pass",
+            "[#4 Catalyst Trader] regime=selective, cash_bias=0.35, cred=-0.158, alpha30=-5.68%, 7d=-0.35%, regime_acc=0.50, stances=exit,hold,open,pass,watch",
+            "[#1 Rebound Repair Trader] regime=selective, cash_bias=0.32, cred=+0.154, alpha30=+1.60%, 7d=+7.06%, regime_acc=0.50, stances=hold,open,pass,reduce",
+            "[TOP] Execute：沿用 sp_3cfea08e（已过 10/20 交易日），bull_tilt=1，bear_tilt=0。"
+          ],
+          "top": {
+            "credibility_ranking": [
+              "rebound",
+              "quality",
+              "trend",
+              "catalyst"
+            ],
+            "consensus_symbols": [],
+            "divergence_symbols": [],
+            "key_reasoning": "Execute：沿用 sp_3cfea08e（已过 10/20 交易日），bull_tilt=1，bear_tilt=0。",
+            "phase": "execute",
+            "replan_trigger": "none"
+          },
+          "bottom_agents": [
+            {
+              "agent_id": "rebound",
+              "label": "Rebound Repair Trader",
+              "cash_bias": 0.32,
+              "confidence": 0.558,
+              "position_count": 3,
+              "in_market_ratio": 0.5,
+              "virtual_alpha_30d": 0.016,
+              "virtual_return_30d": 0.0706,
+              "stance_distribution": {
+                "open": 2,
+                "reduce": 1,
+                "pass": 5,
+                "hold": 3
+              },
+              "top_picks": [
+                {
+                  "symbol": "601128.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.841,
+                  "target_weight": 0.2,
+                  "horizon_days": 8,
+                  "rationale": "game confirmed by catalyst: 前期受压但近期出现修复信号"
+                },
+                {
+                  "symbol": "600352.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.756,
+                  "target_weight": 0.15,
+                  "horizon_days": 8,
+                  "rationale": "近期出现修复信号但质量一般"
+                },
+                {
+                  "symbol": "601518.SH",
+                  "final_stance": "reduce",
+                  "final_confidence": 0.546,
+                  "target_weight": 0.1,
+                  "horizon_days": 5,
+                  "rationale": "修复信号不足，建议减仓"
+                },
+                {
+                  "symbol": "600033.SH",
+                  "final_stance": "pass",
+                  "final_confidence": 0.536,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "修复信号不足，暂时观望"
+                }
+              ]
+            },
+            {
+              "agent_id": "quality",
+              "label": "Quality Value Trader",
+              "cash_bias": 0.28,
+              "confidence": 0.864,
+              "position_count": 6,
+              "in_market_ratio": 1.0,
+              "virtual_alpha_30d": 0.0074,
+              "virtual_return_30d": 0.0613,
+              "stance_distribution": {
+                "hold": 4,
+                "open": 2,
+                "pass": 4
+              },
+              "top_picks": [
+                {
+                  "symbol": "600033.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.912,
+                  "target_weight": 0.2,
+                  "horizon_days": 30,
+                  "rationale": "高质量且估值支持，适合开仓"
+                },
+                {
+                  "symbol": "601918.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.912,
+                  "target_weight": 0.2,
+                  "horizon_days": 30,
+                  "rationale": "高质量且估值支持，适合开仓"
+                },
+                {
+                  "symbol": "000791.SZ",
+                  "final_stance": "hold",
+                  "final_confidence": 0.912,
+                  "target_weight": 0.1964,
+                  "horizon_days": 30,
+                  "rationale": "高质量且估值支持，趋势向上"
+                },
+                {
+                  "symbol": "603199.SH",
+                  "final_stance": "hold",
+                  "final_confidence": 0.818,
+                  "target_weight": 0.1917,
+                  "horizon_days": 30,
+                  "rationale": "趋势向上，但质量状态未知"
+                }
+              ]
+            },
+            {
+              "agent_id": "trend",
+              "label": "Trend Trader",
+              "cash_bias": 0.18,
+              "confidence": 0.805,
+              "position_count": 6,
+              "in_market_ratio": 1.0,
+              "virtual_alpha_30d": 0.0091,
+              "virtual_return_30d": 0.0619,
+              "stance_distribution": {
+                "hold": 3,
+                "reduce": 1,
+                "open": 2,
+                "watch": 1,
+                "pass": 5
+              },
+              "top_picks": [
+                {
+                  "symbol": "603697.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.915,
+                  "target_weight": 0.2,
+                  "horizon_days": 15,
+                  "rationale": "趋势强劲，符合开仓条件"
+                },
+                {
+                  "symbol": "000975.SZ",
+                  "final_stance": "open",
+                  "final_confidence": 0.915,
+                  "target_weight": 0.2,
+                  "horizon_days": 15,
+                  "rationale": "趋势强劲，符合开仓条件"
+                },
+                {
+                  "symbol": "000791.SZ",
+                  "final_stance": "hold",
+                  "final_confidence": 0.883,
+                  "target_weight": 0.1964,
+                  "horizon_days": 15,
+                  "rationale": "趋势强劲，符合持有条件"
+                },
+                {
+                  "symbol": "603199.SH",
+                  "final_stance": "hold",
+                  "final_confidence": 0.883,
+                  "target_weight": 0.1917,
+                  "horizon_days": 15,
+                  "rationale": "趋势强劲，符合持有条件"
+                }
+              ]
+            },
+            {
+              "agent_id": "catalyst",
+              "label": "Catalyst Trader",
+              "cash_bias": 0.35,
+              "confidence": 0.691,
+              "position_count": 2,
+              "in_market_ratio": 0.5,
+              "virtual_alpha_30d": -0.0568,
+              "virtual_return_30d": -0.0035,
+              "stance_distribution": {
+                "hold": 1,
+                "exit": 3,
+                "open": 1,
+                "watch": 3,
+                "pass": 3
+              },
+              "top_picks": [
+                {
+                  "symbol": "601128.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.963,
+                  "target_weight": 0.2,
+                  "horizon_days": 10,
+                  "rationale": "game confirmed by rebound: 强事件催化，价格确认"
+                },
+                {
+                  "symbol": "000791.SZ",
+                  "final_stance": "hold",
+                  "final_confidence": 0.912,
+                  "target_weight": 0.1964,
+                  "horizon_days": 10,
+                  "rationale": "强事件催化，趋势良好"
+                },
+                {
+                  "symbol": "601518.SH",
+                  "final_stance": "exit",
+                  "final_confidence": 0.58,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "弱事件催化，趋势不佳"
+                },
+                {
+                  "symbol": "603199.SH",
+                  "final_stance": "exit",
+                  "final_confidence": 0.527,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "无事件催化，持仓时间过长"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2025-04-28",
+          "selected_symbols": [
+            "000791.SZ",
+            "603199.SH",
+            "601919.SH",
+            "600969.SH"
+          ],
+          "target_weights": {
+            "000791.SZ": 0.3,
+            "603199.SH": 0.1634,
+            "601919.SH": 0.165,
+            "600969.SH": 0.165
+          },
+          "cash_weight": 0.2066,
+          "confidence": 0.8,
+          "used_fallback": false,
+          "fallback_reason": null,
+          "summary": "在防御性市场中，保持高质量持仓，谨慎开仓 | baseline_core=002948.SZ,000791.SZ,000875.SZ,603858.SH overlay=601919.SH,600969.SH,603199.SH gross=0.79/0.79",
+          "market_view": "市场整体偏弱，防御性配置为主",
+          "regime_label": "defensive",
+          "constructor_notes": [
+            "[#3 Trend Trader] regime=defensive, cash_bias=0.30, cred=-0.009, alpha30=-1.54%, 7d=-2.03%, regime_acc=0.00, stances=hold,open,pass,reduce",
+            "[#2 Quality Value Trader] regime=defensive, cash_bias=0.28, cred=+0.022, alpha30=-0.48%, 7d=-2.43%, regime_acc=0.00, stances=hold,open,pass,watch",
+            "[#4 Catalyst Trader] regime=defensive, cash_bias=0.35, cred=-0.066, alpha30=-4.19%, 7d=+0.70%, regime_acc=0.00, stances=exit,hold,open,pass,reduce",
+            "[#1 Rebound Repair Trader] regime=defensive, cash_bias=0.32, cred=+0.128, alpha30=+1.59%, 7d=+2.65%, regime_acc=0.00, stances=hold,open,pass,reduce,watch",
+            "[TOP] 在防御性市场中，优先考虑高质量标的，趋势不明时减仓，同时关注有事件催化的标的"
+          ],
+          "top": {
+            "credibility_ranking": [
+              "rebound",
+              "quality",
+              "trend",
+              "catalyst"
+            ],
+            "consensus_symbols": [
+              "000791.SZ",
+              "600969.SH",
+              "601919.SH"
+            ],
+            "divergence_symbols": [
+              "601225.SH",
+              "603199.SH"
+            ],
+            "key_reasoning": "在防御性市场中，优先考虑高质量标的，趋势不明时减仓，同时关注有事件催化的标的",
+            "phase": "replan",
+            "replan_trigger": "majority_flip"
+          },
+          "bottom_agents": [
+            {
+              "agent_id": "rebound",
+              "label": "Rebound Repair Trader",
+              "cash_bias": 0.32,
+              "confidence": 0.769,
+              "position_count": 3,
+              "in_market_ratio": 0.667,
+              "virtual_alpha_30d": 0.0159,
+              "virtual_return_30d": 0.0697,
+              "stance_distribution": {
+                "hold": 1,
+                "reduce": 1,
+                "watch": 1,
+                "open": 1,
+                "pass": 7
+              },
+              "top_picks": [
+                {
+                  "symbol": "000791.SZ",
+                  "final_stance": "hold",
+                  "final_confidence": 0.912,
+                  "target_weight": 0.235,
+                  "horizon_days": 8,
+                  "rationale": "修复信号持续，持有等待进一步反弹"
+                },
+                {
+                  "symbol": "601919.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.903,
+                  "target_weight": 0.2,
+                  "horizon_days": 8,
+                  "rationale": "game confirmed by quality: 修复信号明显，开仓"
+                },
+                {
+                  "symbol": "601225.SH",
+                  "final_stance": "reduce",
+                  "final_confidence": 0.546,
+                  "target_weight": 0.15,
+                  "horizon_days": 5,
+                  "rationale": "修复信号不足，减少持仓"
+                },
+                {
+                  "symbol": "603199.SH",
+                  "final_stance": "watch",
+                  "final_confidence": 0.58,
+                  "target_weight": 0.0,
+                  "horizon_days": 0,
+                  "rationale": "修复信号不足，观望"
+                }
+              ]
+            },
+            {
+              "agent_id": "quality",
+              "label": "Quality Value Trader",
+              "cash_bias": 0.28,
+              "confidence": 0.837,
+              "position_count": 4,
+              "in_market_ratio": 1.0,
+              "virtual_alpha_30d": -0.0048,
+              "virtual_return_30d": 0.0474,
+              "stance_distribution": {
+                "hold": 3,
+                "open": 1,
+                "watch": 1,
+                "pass": 5
+              },
+              "top_picks": [
+                {
+                  "symbol": "000791.SZ",
+                  "final_stance": "hold",
+                  "final_confidence": 0.92,
+                  "target_weight": 0.235,
+                  "horizon_days": 30,
+                  "rationale": "高质量且估值合理，趋势向上"
+                },
+                {
+                  "symbol": "601225.SH",
+                  "final_stance": "hold",
+                  "final_confidence": 0.788,
+                  "target_weight": 0.2126,
+                  "horizon_days": 30,
+                  "rationale": "高质量且估值合理，但趋势不明"
+                },
+                {
+                  "symbol": "601919.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.968,
+                  "target_weight": 0.2,
+                  "horizon_days": 30,
+                  "rationale": "game confirmed by rebound: 高质量且估值合理，适合开仓"
+                },
+                {
+                  "symbol": "603199.SH",
+                  "final_stance": "hold",
+                  "final_confidence": 0.726,
+                  "target_weight": 0.1264,
+                  "horizon_days": 30,
+                  "rationale": "趋势向上但质量一般，谨慎持有"
+                }
+              ]
+            },
+            {
+              "agent_id": "trend",
+              "label": "Trend Trader",
+              "cash_bias": 0.3,
+              "confidence": 0.73,
+              "position_count": 5,
+              "in_market_ratio": 1.0,
+              "virtual_alpha_30d": -0.0154,
+              "virtual_return_30d": 0.0345,
+              "stance_distribution": {
+                "hold": 1,
+                "reduce": 2,
+                "open": 2,
+                "pass": 6
+              },
+              "top_picks": [
+                {
+                  "symbol": "000791.SZ",
+                  "final_stance": "hold",
+                  "final_confidence": 0.92,
+                  "target_weight": 0.235,
+                  "horizon_days": 15,
+                  "rationale": "符合趋势交易条件，持有"
+                },
+                {
+                  "symbol": "600969.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.966,
+                  "target_weight": 0.2,
+                  "horizon_days": 15,
+                  "rationale": "game confirmed by catalyst: 符合趋势交易条件，开仓"
+                },
+                {
+                  "symbol": "688506.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.848,
+                  "target_weight": 0.15,
+                  "horizon_days": 15,
+                  "rationale": "符合趋势交易条件，开仓"
+                },
+                {
+                  "symbol": "601225.SH",
+                  "final_stance": "reduce",
+                  "final_confidence": 0.486,
+                  "target_weight": 0.1,
+                  "horizon_days": 5,
+                  "rationale": "趋势破坏，减仓"
+                }
+              ]
+            },
+            {
+              "agent_id": "catalyst",
+              "label": "Catalyst Trader",
+              "cash_bias": 0.35,
+              "confidence": 0.751,
+              "position_count": 4,
+              "in_market_ratio": 0.667,
+              "virtual_alpha_30d": -0.0419,
+              "virtual_return_30d": 0.0105,
+              "stance_distribution": {
+                "hold": 1,
+                "reduce": 1,
+                "exit": 1,
+                "open": 2,
+                "pass": 5
+              },
+              "top_picks": [
+                {
+                  "symbol": "000791.SZ",
+                  "final_stance": "hold",
+                  "final_confidence": 0.912,
+                  "target_weight": 0.235,
+                  "horizon_days": 10,
+                  "rationale": "强事件催化，趋势良好"
+                },
+                {
+                  "symbol": "600969.SH",
+                  "final_stance": "open",
+                  "final_confidence": 0.903,
+                  "target_weight": 0.2,
+                  "horizon_days": 10,
+                  "rationale": "game confirmed by trend: 强事件催化，趋势良好"
+                },
+                {
+                  "symbol": "000537.SZ",
+                  "final_stance": "open",
+                  "final_confidence": 0.848,
+                  "target_weight": 0.2,
+                  "horizon_days": 10,
+                  "rationale": "强事件催化，趋势良好"
+                },
+                {
+                  "symbol": "601225.SH",
+                  "final_stance": "reduce",
+                  "final_confidence": 0.58,
+                  "target_weight": 0.1,
+                  "horizon_days": 5,
+                  "rationale": "事件催化较弱，趋势不明"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "case": "smoke_apr_2025"
+    }
+  ]
+}

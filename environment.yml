@@ -1,0 +1,15 @@
+name: eggy-quant
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - fastapi=0.115.8
+  - uvicorn=0.34.0
+  - pydantic=2.10.6
+  - python-dotenv=1.0.1
+  - pip
+  - pip:
+      - pandas==2.2.3
+      - tushare==1.4.24
+      - yfinance==0.2.54
